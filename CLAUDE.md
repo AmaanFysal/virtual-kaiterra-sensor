@@ -65,7 +65,7 @@ This file is an index. Details live in `docs/`; read the relevant doc before wor
 | Care home plug-in interface | `docs/07-plugin-interface.md` |
 | Tests, invariants, validation reports | `docs/08-testing-and-validation.md` (reports: `docs/workstreams/v1-standalone-sensor/reports/`) |
 | Risks, assumptions, open questions | `docs/09-risks-and-debt.md` |
-| Current work | `docs/workstreams/v1-standalone-sensor/` |
+| Current work | `docs/workstreams/care-home-week/` (v1, paused: `docs/workstreams/v1-standalone-sensor/`) |
 
 Path-scoped rules in `.claude/rules/` load automatically for `packages/**`.
 
