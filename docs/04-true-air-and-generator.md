@@ -93,3 +93,12 @@ Event types:
 | `power-cycle-and-module-swap` | Room 1 | Power loss and both modules swapped; warm-up on |
 | `out-of-range-high` | Room 1 | PM, CO2 and TVOC beyond range |
 | `step-changes` | Room 1 | Held steps, no jitter, for response times |
+| `care-week-lounge` | Lounge | A week (Mon 2026-11-02 to Mon 2026-11-09): CO2 above 1,500 ppm at every lunch behind a shut door; toast at tea; Thursday fry-up |
+| `care-week-room1` | Room 1 | A week: CO2 above 1,000 ppm for hours every night with the door shut |
+| `care-week-room2` | Room 2 | A week with the door ajar overnight: no problem (control) |
+| `care-week-ensuite1` | En-suite 1 | A week: humidity above 70% after every morning shower, dry within two hours |
+| `care-week-room2-offline` | Room 2 | `care-week-room2` with the network down for 20 hours (last hour backfilled) |
+| `care-week-lounge-module-swap` | Lounge | `care-week-lounge` with a power cut and both modules swapped; warm-up on |
+| `care-week-room1-outliers` | Room 1 | `care-week-room1` with outliers on |
+
+The `care-week-*` scenarios are a care home's week for software that reads the API (docs/workstreams/care-home-week). A fault version is its healthy scenario with only `device` added; because jitter is seeded with the scenario id, its air follows the same routine but is not sample-for-sample identical.

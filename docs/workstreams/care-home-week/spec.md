@@ -3,7 +3,7 @@
 **Goal:** a set of week-long scenarios, one per room, that `vks serve` can run together so that software reading the Kaiterra API sees a care home's week of air: some rooms with known problems, one without, and copies of the same week with the sensor misbehaving.
 
 Source: discussion of 2026-12-02. The first user is RiskCrew (github.com/AmaanFysal/risk-crew-agents), which writes a weekly air quality risk report from this data and scores it against what the scenarios contain.
-Status: **agreed 2026-12-02**
+Status: **agreed 2026-12-02; built 2026-12-02**
 
 ## In scope
 

@@ -45,6 +45,15 @@ curl 'http://127.0.0.1:8790/v1/devices/<id>/history?key=demo&group_by=1h&time_zo
 curl -X POST 'http://127.0.0.1:8790/v1/batch?key=demo' -H 'Content-Type: application/json' -d '[{"method":"GET","relative_url":"/devices/<id>/top"}]'
 ```
 
+A care home's week, one device per room (docs/workstreams/care-home-week). With the default fixed clock, "now" is the end of the week, so each device's whole week is available:
+
+```sh
+pnpm -s vks serve --key demo --scenario care-week-lounge --scenario care-week-room1 \
+  --scenario care-week-room2 --scenario care-week-ensuite1
+```
+
+Swap a room for its fault version (`care-week-room2-offline`, `care-week-lounge-module-swap`, `care-week-room1-outliers`) to serve the same week with a misbehaving sensor.
+
 | Option | Meaning |
 |---|---|
 | `--scenario <id\|path>` (repeatable) | One virtual device per scenario, with the scenario's device settings. The id is derived from the scenario (`5e200000-0000-4000-8000-…`, printed at start) |
