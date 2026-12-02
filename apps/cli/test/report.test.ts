@@ -64,7 +64,7 @@ describe("vks report", () => {
     const committed = join(REPO, REPORTS_DIR);
     const tracked = (dir: string) => readdirSync(dir).filter((f) => !f.endsWith(".html")).sort();
     const files = tracked(r.outDir);
-    expect(files).toHaveLength(11 * 2 + 1);
+    expect(files).toHaveLength(18 * 2 + 1);
     expect(tracked(committed)).toEqual(files);
     for (const f of files) expect(readFileSync(join(committed, f), "utf8"), `${f} is stale: run pnpm vks report --all`).toBe(r.read(f));
   }, 60_000);

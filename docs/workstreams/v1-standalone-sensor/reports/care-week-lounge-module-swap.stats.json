@@ -1,0 +1,180 @@
+{
+  "scenario": "care-week-lounge-module-swap",
+  "seed": "care-week-lounge-module-swap",
+  "device": {
+    "deviceId": "5e200000-0000-4000-8000-000000000001",
+    "variant": "pm-tvoc-co2",
+    "seed": "care-week-lounge-module-swap",
+    "specProfile": "looser",
+    "conditionsOn": [
+      "warmUp"
+    ],
+    "moduleLifetimePct": [
+      6,
+      9
+    ]
+  },
+  "from": "2026-11-02T00:01:00Z",
+  "to": "2026-11-09T00:00:00Z",
+  "totals": {
+    "readings": 70455,
+    "healthy": 70292,
+    "healthyWithin": 70292,
+    "flagged": 163,
+    "backfilled": 0
+  },
+  "params": [
+    {
+      "param": "pm1",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10062,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": 1.33502,
+      "maeVsTruth": 1.33503,
+      "rmseVsTruth": 1.76528,
+      "maeVsReference": 1.33503,
+      "worstHealthyRatio": 0.84101,
+      "lagMinutes": 0,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "warm-up": 3
+      }
+    },
+    {
+      "param": "pm25",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10062,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": 1.16232,
+      "maeVsTruth": 1.16254,
+      "rmseVsTruth": 1.74811,
+      "maeVsReference": 1.1625,
+      "worstHealthyRatio": 0.707152,
+      "lagMinutes": 0,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "warm-up": 3
+      }
+    },
+    {
+      "param": "pm10",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10062,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": 0.599415,
+      "maeVsTruth": 1.11399,
+      "rmseVsTruth": 1.97007,
+      "maeVsReference": 1.11399,
+      "worstHealthyRatio": 0.750846,
+      "lagMinutes": 0,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "warm-up": 3
+      }
+    },
+    {
+      "param": "co2",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10062,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": -19.6805,
+      "maeVsTruth": 19.7101,
+      "rmseVsTruth": 21.1914,
+      "maeVsReference": 19.6843,
+      "worstHealthyRatio": 0.604456,
+      "lagMinutes": 1,
+      "expectedLagMinutes": 0.868589,
+      "flagCounts": {
+        "warm-up": 3
+      }
+    },
+    {
+      "param": "tvoc",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 9944,
+      "healthyWithinShare": 1,
+      "withinShare": 0.998112,
+      "biasVsTruth": 0.757402,
+      "maeVsTruth": 1.31433,
+      "rmseVsTruth": 1.57635,
+      "maeVsReference": 1.31413,
+      "worstHealthyRatio": 0.486398,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.434294,
+      "flagCounts": {
+        "warm-up": 121
+      }
+    },
+    {
+      "param": "temp",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10050,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": 0.060675,
+      "maeVsTruth": 0.0626468,
+      "rmseVsTruth": 0.0713765,
+      "maeVsReference": 0.0608993,
+      "worstHealthyRatio": 0.463968,
+      "lagMinutes": 4,
+      "expectedLagMinutes": 4.34294,
+      "flagCounts": {
+        "warm-up": 15
+      }
+    },
+    {
+      "param": "rh",
+      "readings": 10065,
+      "missing": 15,
+      "healthy": 10050,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999901,
+      "biasVsTruth": 0.80505,
+      "maeVsTruth": 0.806923,
+      "rmseVsTruth": 0.876459,
+      "maeVsReference": 0.802422,
+      "worstHealthyRatio": 0.5203,
+      "lagMinutes": 3,
+      "expectedLagMinutes": 2.17147,
+      "flagCounts": {
+        "warm-up": 15
+      }
+    }
+  ],
+  "flags": [
+    {
+      "flag": "warm-up",
+      "params": [
+        "pm1",
+        "pm25",
+        "pm10",
+        "co2",
+        "tvoc",
+        "temp",
+        "rh"
+      ],
+      "periods": 11,
+      "readings": 163,
+      "maxExcess": 10.4597,
+      "firstFrom": "2026-11-04T10:15:00Z",
+      "lastTo": "2026-11-04T15:30:00Z"
+    }
+  ],
+  "log": {
+    "power-off": 1,
+    "power-on": 1,
+    "no-input": 7,
+    "module-replaced": 2
+  },
+  "undelivered": 0
+}

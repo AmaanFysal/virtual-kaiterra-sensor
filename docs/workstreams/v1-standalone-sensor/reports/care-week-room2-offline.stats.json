@@ -1,0 +1,159 @@
+{
+  "scenario": "care-week-room2-offline",
+  "seed": "care-week-room2-offline",
+  "device": {
+    "deviceId": "5e200000-0000-4000-8000-000000000001",
+    "variant": "pm-tvoc-co2",
+    "seed": "care-week-room2-offline",
+    "specProfile": "looser",
+    "conditionsOn": [],
+    "moduleLifetimePct": [
+      100,
+      100
+    ]
+  },
+  "from": "2026-11-02T00:01:00Z",
+  "to": "2026-11-09T00:00:00Z",
+  "totals": {
+    "readings": 62580,
+    "healthy": 62580,
+    "healthyWithin": 62580,
+    "flagged": 0,
+    "backfilled": 420
+  },
+  "params": [
+    {
+      "param": "pm1",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 0.0853298,
+      "maeVsTruth": 0.310967,
+      "rmseVsTruth": 0.38268,
+      "maeVsReference": 0.310965,
+      "worstHealthyRatio": 0.401994,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "pm25",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 0.630994,
+      "maeVsTruth": 0.644261,
+      "rmseVsTruth": 0.731399,
+      "maeVsReference": 0.644257,
+      "worstHealthyRatio": 0.58284,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "pm10",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 0.848415,
+      "maeVsTruth": 0.849816,
+      "rmseVsTruth": 0.931026,
+      "maeVsReference": 0.849811,
+      "worstHealthyRatio": 0.648344,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "co2",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 21.9082,
+      "maeVsTruth": 21.9082,
+      "rmseVsTruth": 22.625,
+      "maeVsReference": 21.9219,
+      "worstHealthyRatio": 0.653232,
+      "lagMinutes": 0,
+      "expectedLagMinutes": 0.868589,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "tvoc",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 0.417161,
+      "maeVsTruth": 0.648121,
+      "rmseVsTruth": 0.798309,
+      "maeVsReference": 0.648079,
+      "worstHealthyRatio": 0.315016,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.434294,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "temp",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": 0.129673,
+      "maeVsTruth": 0.129673,
+      "rmseVsTruth": 0.132919,
+      "maeVsReference": 0.129794,
+      "worstHealthyRatio": 0.694155,
+      "lagMinutes": null,
+      "expectedLagMinutes": 4.34294,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    },
+    {
+      "param": "rh",
+      "readings": 8940,
+      "missing": 1140,
+      "healthy": 8940,
+      "healthyWithinShare": 1,
+      "withinShare": 1,
+      "biasVsTruth": -0.790348,
+      "maeVsTruth": 0.790618,
+      "rmseVsTruth": 0.848447,
+      "maeVsReference": 0.792602,
+      "worstHealthyRatio": 0.515461,
+      "lagMinutes": null,
+      "expectedLagMinutes": 2.17147,
+      "flagCounts": {
+        "backfilled": 60
+      }
+    }
+  ],
+  "flags": [],
+  "log": {
+    "offline": 1,
+    "buffer-overflow": 1140,
+    "online": 1
+  },
+  "undelivered": 0
+}

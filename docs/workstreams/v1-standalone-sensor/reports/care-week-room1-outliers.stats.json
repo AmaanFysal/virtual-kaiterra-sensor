@@ -1,0 +1,175 @@
+{
+  "scenario": "care-week-room1-outliers",
+  "seed": "care-week-room1-outliers",
+  "device": {
+    "deviceId": "5e200000-0000-4000-8000-000000000001",
+    "variant": "pm-tvoc-co2",
+    "seed": "care-week-room1-outliers",
+    "specProfile": "looser",
+    "conditionsOn": [
+      "outliers"
+    ],
+    "moduleLifetimePct": [
+      100,
+      100
+    ]
+  },
+  "from": "2026-11-02T00:01:00Z",
+  "to": "2026-11-09T00:00:00Z",
+  "totals": {
+    "readings": 70560,
+    "healthy": 70490,
+    "healthyWithin": 70490,
+    "flagged": 70,
+    "backfilled": 0
+  },
+  "params": [
+    {
+      "param": "pm1",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10070,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999306,
+      "biasVsTruth": 0.947735,
+      "maeVsTruth": 0.951641,
+      "rmseVsTruth": 1.04323,
+      "maeVsReference": 0.951648,
+      "worstHealthyRatio": 0.683172,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "outlier": 10
+      }
+    },
+    {
+      "param": "pm25",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10070,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999107,
+      "biasVsTruth": 1.01477,
+      "maeVsTruth": 1.01982,
+      "rmseVsTruth": 1.09467,
+      "maeVsReference": 1.01983,
+      "worstHealthyRatio": 0.710826,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "outlier": 10
+      }
+    },
+    {
+      "param": "pm10",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10073,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999405,
+      "biasVsTruth": -0.669051,
+      "maeVsTruth": 0.685118,
+      "rmseVsTruth": 0.782785,
+      "maeVsReference": 0.685118,
+      "worstHealthyRatio": 0.595491,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.0723824,
+      "flagCounts": {
+        "outlier": 7
+      }
+    },
+    {
+      "param": "co2",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10074,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999504,
+      "biasVsTruth": -16.9424,
+      "maeVsTruth": 16.9909,
+      "rmseVsTruth": 18.4038,
+      "maeVsReference": 16.938,
+      "worstHealthyRatio": 0.540134,
+      "lagMinutes": 2,
+      "expectedLagMinutes": 0.868589,
+      "flagCounts": {
+        "outlier": 6
+      }
+    },
+    {
+      "param": "tvoc",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10065,
+      "healthyWithinShare": 1,
+      "withinShare": 0.998512,
+      "biasVsTruth": -0.208761,
+      "maeVsTruth": 0.617898,
+      "rmseVsTruth": 0.989055,
+      "maeVsReference": 0.617889,
+      "worstHealthyRatio": 0.292142,
+      "lagMinutes": null,
+      "expectedLagMinutes": 0.434294,
+      "flagCounts": {
+        "outlier": 15
+      }
+    },
+    {
+      "param": "temp",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10071,
+      "healthyWithinShare": 1,
+      "withinShare": 0.999107,
+      "biasVsTruth": -0.13821,
+      "maeVsTruth": 0.138667,
+      "rmseVsTruth": 0.142382,
+      "maeVsReference": 0.138556,
+      "worstHealthyRatio": 0.721906,
+      "lagMinutes": null,
+      "expectedLagMinutes": 4.34294,
+      "flagCounts": {
+        "outlier": 9
+      }
+    },
+    {
+      "param": "rh",
+      "readings": 10080,
+      "missing": 0,
+      "healthy": 10067,
+      "healthyWithinShare": 1,
+      "withinShare": 0.99871,
+      "biasVsTruth": 1.06724,
+      "maeVsTruth": 1.07584,
+      "rmseVsTruth": 1.1387,
+      "maeVsReference": 1.07546,
+      "worstHealthyRatio": 0.610744,
+      "lagMinutes": 4,
+      "expectedLagMinutes": 2.17147,
+      "flagCounts": {
+        "outlier": 13
+      }
+    }
+  ],
+  "flags": [
+    {
+      "flag": "outlier",
+      "params": [
+        "rh",
+        "temp",
+        "co2",
+        "pm1",
+        "pm10",
+        "tvoc",
+        "pm25"
+      ],
+      "periods": 70,
+      "readings": 70,
+      "maxExcess": 61.1825,
+      "firstFrom": "2026-11-02T02:17:00Z",
+      "lastTo": "2026-11-08T23:32:00Z"
+    }
+  ],
+  "log": {},
+  "undelivered": 0
+}

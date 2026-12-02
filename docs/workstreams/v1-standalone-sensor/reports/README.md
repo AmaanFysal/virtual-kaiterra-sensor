@@ -5,6 +5,13 @@ One report per scenario, from `pnpm vks report --all`. The Markdown summaries an
 | Scenario | Healthy in spec | Readings | Flagged | Flags | Report |
 |---|---|---|---|---|---|
 | bedroom-night | 100% | 5,040 | 0 | none | [Markdown](bedroom-night.md) · [stats](bedroom-night.stats.json) |
+| care-week-ensuite1 | 100% | 70,560 | 0 | none | [Markdown](care-week-ensuite1.md) · [stats](care-week-ensuite1.stats.json) |
+| care-week-lounge-module-swap | 100% | 70,455 | 163 | warm-up | [Markdown](care-week-lounge-module-swap.md) · [stats](care-week-lounge-module-swap.stats.json) |
+| care-week-lounge | 100% | 70,560 | 0 | none | [Markdown](care-week-lounge.md) · [stats](care-week-lounge.stats.json) |
+| care-week-room1-outliers | 100% | 70,560 | 70 | outlier | [Markdown](care-week-room1-outliers.md) · [stats](care-week-room1-outliers.stats.json) |
+| care-week-room1 | 100% | 70,560 | 0 | none | [Markdown](care-week-room1.md) · [stats](care-week-room1.stats.json) |
+| care-week-room2-offline | 100% | 62,580 | 0 | none | [Markdown](care-week-room2-offline.md) · [stats](care-week-room2-offline.stats.json) |
+| care-week-room2 | 100% | 70,560 | 0 | none | [Markdown](care-week-room2.md) · [stats](care-week-room2.stats.json) |
 | cleaning-tvoc-spike | 100% | 1,260 | 0 | none | [Markdown](cleaning-tvoc-spike.md) · [stats](cleaning-tvoc-spike.stats.json) |
 | cooking-pm-event | 100% | 1,260 | 0 | none | [Markdown](cooking-pm-event.md) · [stats](cooking-pm-event.stats.json) |
 | door-closed-co2-rise | 100% | 2,100 | 0 | none | [Markdown](door-closed-co2-rise.md) · [stats](door-closed-co2-rise.stats.json) |
