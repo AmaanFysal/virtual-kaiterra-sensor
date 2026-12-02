@@ -27,9 +27,16 @@ const sha = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).diges
 const MIN = 60;
 
 describe("scenario files", () => {
-  it("has the eleven planned scenarios", () => {
+  it("has the planned scenarios", () => {
     expect(ids).toEqual([
       "bedroom-night",
+      "care-week-ensuite1",
+      "care-week-lounge",
+      "care-week-lounge-module-swap",
+      "care-week-room1",
+      "care-week-room1-outliers",
+      "care-week-room2",
+      "care-week-room2-offline",
       "cleaning-tvoc-spike",
       "cooking-pm-event",
       "door-closed-co2-rise",
@@ -163,6 +170,88 @@ describe("each scenario makes its point", () => {
   });
 });
 
+// The care home week (docs/workstreams/care-home-week). Minutes count from Mon 2026-11-02 00:00.
+const DAY = 24 * 60;
+const minuteOf = (g: GeneratedScenario, s: TrueAirSample) => (s.t - parseIso(g.scenario.start)) / MIN;
+const inWindow = (g: GeneratedScenario, from: number, to: number) =>
+  g.samples.filter((s) => minuteOf(g, s) >= from && minuteOf(g, s) < to);
+const weekDays = [0, 1, 2, 3, 4, 5, 6];
+
+describe("care home week", () => {
+  it("care-week-lounge: CO2 above 1,500 ppm at every lunch and only then; Thursday's fry-up is the PM peak", () => {
+    const g = gen("care-week-lounge");
+    const lunch = (d: number) => inWindow(g, d * DAY + 11 * 60 + 50, d * DAY + 14 * 60 + 30);
+    for (const d of weekDays) expect(lunch(d).filter((s) => s.air.co2! > 1500).length).toBeGreaterThanOrEqual(10);
+    const lunchTimes = new Set(weekDays.flatMap((d) => lunch(d).map((s) => s.t)));
+    expect(Math.max(...g.samples.filter((s) => !lunchTimes.has(s.t)).map((s) => s.air.co2!))).toBeLessThan(1500);
+    const peak = g.samples.reduce((m, s) => (s.air.pm25! > m.air.pm25! ? s : m));
+    expect(peak.air.pm25!).toBeGreaterThan(100);
+    expect(formatIso(peak.t).slice(0, 10)).toBe("2026-11-05");
+  });
+
+  it("care-week-room1: CO2 above 1,000 ppm for at least 3 hours every full night", () => {
+    const g = gen("care-week-room1");
+    for (const n of [0, 1, 2, 3, 4, 5]) {
+      const night = inWindow(g, n * DAY + 21 * 60 + 30, (n + 1) * DAY + 7 * 60);
+      expect(night.filter((s) => s.air.co2! > 1000).length).toBeGreaterThanOrEqual(180);
+    }
+  });
+
+  it("care-week-room2: no problem all week", () => {
+    const g = gen("care-week-room2");
+    expect(Math.max(...g.samples.map((s) => s.air.co2!))).toBeLessThan(1000);
+    for (const d of weekDays) {
+      const day = inWindow(g, d * DAY, (d + 1) * DAY);
+      expect(day.reduce((sum, s) => sum + s.air.pm25!, 0) / day.length).toBeLessThan(15);
+    }
+  });
+
+  it("care-week-ensuite1: humidity above 70% after every shower, below 60% two hours after", () => {
+    const g = gen("care-week-ensuite1");
+    for (const d of weekDays) {
+      const shower = inWindow(g, d * DAY + 7 * 60 + 15, d * DAY + 7 * 60 + 40);
+      expect(Math.max(...shower.map((s) => s.air.rh!))).toBeGreaterThan(70);
+      expect(at(g, d * DAY + 9 * 60 + 27).air.rh!).toBeLessThan(60);
+    }
+  });
+
+  it.each([
+    ["care-week-room2-offline", "care-week-room2"],
+    ["care-week-lounge-module-swap", "care-week-lounge"],
+    ["care-week-room1-outliers", "care-week-room1"],
+  ])("%s is %s with only the device changed", (faulty, healthy) => {
+    // The generator seeds jitter with the scenario id, so the air is the same routine
+    // with different jitter, not the same samples.
+    const { device, id, description, ...rest } = load(faulty);
+    const { device: _d, id: _i, description: _s, ...base } = load(healthy);
+    expect(rest).toEqual(base);
+    expect(device).not.toEqual(load(healthy).device);
+  });
+
+  const readings = (id: string) => simulate(scenarioDeviceConfig(load(id), id, "test"), gen(id).samples).readings;
+
+  it("care-week-room2-offline: loses most of a 20-hour outage and backfills the last hour", () => {
+    const co2 = readings("care-week-room2-offline").filter((r) => r.param === "co2");
+    const gaps = co2.slice(1).map((r, i) => r.ts - co2[i]!.ts);
+    expect(Math.max(...gaps)).toBeGreaterThanOrEqual(18 * 3600);
+    const backfilled = co2.filter((r) => r.flags.includes("backfilled"));
+    expect(backfilled).toHaveLength(60);
+    expect(new Set(backfilled.map((r) => r.deliveredAt)).size).toBe(1);
+  });
+
+  it("care-week-lounge-module-swap: flags warm-up readings after the power cut and each module swap", () => {
+    const warm = readings("care-week-lounge-module-swap").filter((r) => r.flags.includes("warm-up"));
+    expect(warm.length).toBeGreaterThan(0);
+    const start = parseIso(load("care-week-lounge-module-swap").start);
+    expect(Math.min(...warm.map((r) => r.ts))).toBeGreaterThan(start + (2 * DAY + 10 * 60) * MIN);
+  });
+
+  it("care-week-room1-outliers: flagged single readings outside the envelope", () => {
+    const out = readings("care-week-room1-outliers").filter((r) => r.flags.includes("outlier") && !withinEnvelope(r));
+    expect(out.length).toBeGreaterThanOrEqual(5);
+  });
+});
+
 describe("timeline", () => {
   it("expands repeats and daily events in time order", () => {
     const hand = expandTimeline(load("hand-gel-tvoc-spikes")).filter((e) => e.spec.type === "hand-gel");
@@ -199,6 +288,13 @@ describe("determinism", () => {
     expect(hashes).toMatchInlineSnapshot(`
       {
         "bedroom-night": "2a9db3a4f8d1d118",
+        "care-week-ensuite1": "b677cab8b06e689a",
+        "care-week-lounge": "1493a322cbcb8984",
+        "care-week-lounge-module-swap": "b8f2f968d602475b",
+        "care-week-room1": "e67692b15dc1ba44",
+        "care-week-room1-outliers": "1e8930341aa6d20f",
+        "care-week-room2": "e45c89d1a52eb416",
+        "care-week-room2-offline": "658c49d12bf8b89a",
         "cleaning-tvoc-spike": "dfc8dfa075522fc1",
         "cooking-pm-event": "aa122b8a605bab51",
         "door-closed-co2-rise": "93ad8bbd6bd8cc05",

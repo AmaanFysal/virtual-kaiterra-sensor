@@ -48,7 +48,7 @@ describe("vks", () => {
     const { run } = cli();
     const r = await run("scenarios");
     expect(r.code).toBe(0);
-    expect(r.out.split("\n").filter(Boolean)).toHaveLength(11);
+    expect(r.out.split("\n").filter(Boolean)).toHaveLength(18);
   });
 
   it("generates a scenario to CSV and JSONL, reproducibly", async () => {

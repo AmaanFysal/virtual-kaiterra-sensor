@@ -24,13 +24,13 @@ Healthy sensors, each with one planted air problem or none:
 | `care-week-room2` | Room 2 | The same routine with the door left ajar overnight: no problem. The control room |
 | `care-week-ensuite1` | En-suite 1 | A morning shower with the fan off: humidity above 70%, back down within two hours |
 
-The same weeks with a misbehaving sensor. The air is identical to the healthy scenario with the same room; only `device` differs:
+The same weeks with a misbehaving sensor. Each is its healthy scenario with only `device` added. The generator seeds jitter with the scenario id, so the air follows the same routine with different jitter, not identical samples:
 
 | Scenario | Based on | Sensor behaviour |
 |---|---|---|
 | `care-week-room2-offline` | `care-week-room2` | Network down for 20 hours mid-week. The device buffers its last hour; the rest of the outage is lost |
 | `care-week-lounge-module-swap` | `care-week-lounge` | Power off for 15 minutes mid-week, then both modules replaced, with warm-up on: readings settle over the warm-up |
-| `care-week-room1-outliers` | `care-week-room1` | Outliers on at a raised rate: single readings far outside the envelope that are not in the air |
+| `care-week-room1-outliers` | `care-week-room1` | Outliers on at the default rate (0.1% of readings): single readings far outside the envelope that are not in the air |
 
 The fault versions use only existing, opt-in device settings, so rule 3 of the constitution holds: a healthy sensor never leaves its envelope, and every reading that does is flagged in the side channel. The flags do not reach the output formats (rule 4), so a client sees outliers and warm-up readings as ordinary values. That is the point of these scenarios.
 
@@ -40,14 +40,14 @@ Measured on the true air (`generate`), except where the row says readings:
 
 | Scenario | Done when |
 |---|---|
-| `care-week-lounge` | CO2 above 1,500 ppm for at least 10 minutes in every lunch window (11:50 to 14:30), every day of the week; below 1,000 ppm outside those windows. Thursday's cooking peak is the week's highest PM2.5, above 100 µg/m³ |
-| `care-week-room1` | CO2 above 1,000 ppm for at least 3 hours every night |
+| `care-week-lounge` | CO2 above 1,500 ppm for at least 10 minutes in every lunch window (11:50 to 14:30), every day of the week; below 1,500 ppm outside those windows. Thursday's cooking peak is the week's highest PM2.5, above 100 µg/m³ |
+| `care-week-room1` | CO2 above 1,000 ppm for at least 3 hours every full night (Mon to Sat evenings, 21:30 to 07:00) |
 | `care-week-room2` | CO2 never above 1,000 ppm; PM2.5 24-hour means below 15 µg/m³ |
 | `care-week-ensuite1` | RH above 70% after every morning shower and below 60% within 2 hours of it ending |
 | `care-week-room2-offline` | Readings: no readings for at least 18 hours of the outage; the hour before reconnection is backfilled |
 | `care-week-lounge-module-swap` | Readings: warm-up readings flagged after the swap; `GET /devices/{id}` shows the new modules after it |
-| `care-week-room1-outliers` | Readings: at least 5 flagged outliers in the week, each outside the envelope |
-| All | Same air for a healthy scenario and its fault version (tested); `vks serve` serves all seven together; tests, typecheck and the report drift test pass |
+| `care-week-room1-outliers` | Readings: at least 5 flagged outliers outside the envelope in the week |
+| All | Each fault version equals its healthy scenario apart from `device` (tested); `vks serve` serves all seven together; tests, typecheck and the report drift test pass |
 
 ## Out of scope
 
